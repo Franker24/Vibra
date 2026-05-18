@@ -20,24 +20,24 @@ function App() {
     <I18nProvider>
       <AuthProvider>
         <PlayerProvider>
-      <BrowserRouter>
-        <Routes>
-          <Route element={<Layout />}>
-            <Route path="/" element={<Landing />} />
-            <Route path="/discover" element={<Discover />} />
-            <Route path="/genres" element={<Genres />} />
-            <Route path="/genres/:id" element={<GenreDetail />} />
-            <Route path="/playlist/:id" element={<PlaylistDetail />} />
-            <Route path="/artists" element={<Artists />} />
-            <Route path="/now-playing" element={<NowPlaying />} />
-            <Route path="/dashboard" element={<Dashboard />} />
-            <Route path="/trending" element={<Trending />} />
-            <Route path="/events" element={<Events />} />
-            <Route path="/search" element={<Search />} />
-            <Route path="/biblioteca" element={<Dashboard />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
+          <BrowserRouter>
+            <Routes>
+              <Route element={<Layout />}>
+                <Route path="/" element={<Landing />} />
+                <Route path="/discover" element={<Discover />} />
+                <Route path="/genres" element={<Genres />} />
+                <Route path="/genres/:id" element={<GenreDetail />} />
+                <Route path="/playlist/:id" element={<PlaylistDetail />} />
+                <Route path="/artists" element={<Artists />} />
+                <Route path="/now-playing" element={<NowPlaying />} />
+                <Route path="/dashboard" element={<Dashboard />} />
+                <Route path="/trending" element={<Trending />} />
+                <Route path="/events" element={<Events />} />
+                <Route path="/search" element={<Search />} />
+                <Route path="/biblioteca" element={<Dashboard />} />
+              </Route>
+            </Routes>
+          </BrowserRouter>
         </PlayerProvider>
       </AuthProvider>
     </I18nProvider>
