@@ -1,5 +1,3 @@
-import DeezerTest from '../components/DeezerTest';
-
 export default function Landing() {
   return (
     <div className="flex flex-col items-center justify-center min-h-screen pb-xl">
@@ -22,9 +20,6 @@ export default function Landing() {
           </button>
         </div>
       </div>
-
-      {/* Componente de prueba de Deezer */}
-      <DeezerTest />
     </div>
   );
 }
