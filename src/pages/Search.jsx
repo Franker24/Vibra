@@ -123,7 +123,11 @@ export default function Search() {
           <h2 className="text-2xl font-bold text-white mb-4">Artists</h2>
           <div className="flex overflow-x-auto gap-4 pb-4 snap-x [&::-webkit-scrollbar]:hidden">
             {results.artists.map(artist => (
-              <div key={artist.id} className="snap-start flex flex-col items-center min-w-[120px] group cursor-pointer">
+              <div 
+                key={artist.id} 
+                onClick={() => { setInputValue(artist.name); navigate(`/search?q=${encodeURIComponent(artist.name)}`); }}
+                className="snap-start flex flex-col items-center min-w-[120px] group cursor-pointer"
+              >
                 <div className="w-24 h-24 rounded-full overflow-hidden mb-2 relative">
                   <img src={artist.picture_medium || artist.picture} alt={artist.name} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
                   <div className="absolute inset-0 bg-black/20 group-hover:bg-black/0 transition-colors"></div>
@@ -152,12 +156,12 @@ export default function Search() {
                   <img src={track.album.cover_small || track.album.cover} alt={track.title} className="w-full h-full object-cover" />
                   <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                     <span className="material-symbols-outlined text-white" style={{ fontVariationSettings: "'FILL' 1" }}>
-                      {currentTrack?.id === track.id && isPlaying ? 'pause' : 'play_arrow'}
+                      {currentTrack && String(currentTrack.id) === String(track.id) && isPlaying ? 'pause' : 'play_arrow'}
                     </span>
                   </div>
                 </div>
                 <div className="flex-1 min-w-0">
-                  <h4 className={`font-bold truncate ${currentTrack?.id === track.id ? 'text-primary' : 'text-white group-hover:text-primary transition-colors'}`}>
+                  <h4 className={`font-bold truncate ${currentTrack && String(currentTrack.id) === String(track.id) ? 'text-primary' : 'text-white group-hover:text-primary transition-colors'}`}>
                     {track.title}
                   </h4>
                   <p className="text-sm text-gray-400 truncate">{track.artist.name}</p>

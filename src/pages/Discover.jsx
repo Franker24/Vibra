@@ -178,7 +178,7 @@ export default function Discover() {
                         onClick={(e) => { e.stopPropagation(); playTrack(activeHeroTrack, data.heroTracks); }}
                       >
                         <span className="material-symbols-outlined text-4xl md:text-5xl ml-2" style={{ fontVariationSettings: "'FILL' 1" }}>
-                          {currentTrack?.id === activeHeroTrack.id && isPlaying ? 'pause' : 'play_arrow'}
+                          {currentTrack && String(currentTrack.id) === String(activeHeroTrack.id) && isPlaying ? 'pause' : 'play_arrow'}
                         </span>
                       </button>
                     </div>

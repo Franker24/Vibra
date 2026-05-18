@@ -80,7 +80,7 @@ export default function GenreDetail() {
             className="relative w-full h-[300px] md:h-[400px] rounded-[2rem] overflow-hidden glass-card shadow-2xl mb-12"
           >
             {genreInfo.picture_xl ? (
-              <img src={genreInfo.picture_xl} alt={genreInfo.name} className="absolute inset-0 w-full h-full object-cover opacity-60 mix-blend-luminosity" />
+              <img src={genreInfo.picture_xl} alt={genreInfo.name} className="absolute inset-0 w-full h-full object-cover opacity-60" />
             ) : (
               <div className="absolute inset-0 bg-gradient-to-br from-purple-900 to-black"></div>
             )}
@@ -169,7 +169,7 @@ export default function GenreDetail() {
                       src={artist.picture_xl || artist.picture_big || artist.picture_medium || artist.picture || 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80'} 
                       alt={artist.name} 
                       onError={(e) => { e.target.onerror = null; e.target.src = 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80'; }}
-                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-90 group-hover:opacity-100 mix-blend-luminosity group-hover:mix-blend-normal"
+                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-95 group-hover:opacity-100"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60"></div>
                   </div>

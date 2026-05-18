@@ -58,7 +58,7 @@ export default function PlaylistDetail() {
             className="relative w-full h-[300px] md:h-[400px] rounded-[2rem] overflow-hidden glass-card shadow-2xl mb-12 flex items-end p-8"
           >
             {playlist.picture_xl ? (
-              <img src={playlist.picture_xl} alt={playlist.title} className="absolute inset-0 w-full h-full object-cover opacity-50 mix-blend-luminosity" />
+              <img src={playlist.picture_xl} alt={playlist.title} className="absolute inset-0 w-full h-full object-cover opacity-50" />
             ) : (
               <div className="absolute inset-0 bg-gradient-to-br from-purple-900 to-black"></div>
             )}
@@ -113,20 +113,20 @@ export default function PlaylistDetail() {
               >
                 <GlassCard 
                   hover
-                  className={`flex items-center gap-4 p-3 rounded-xl cursor-pointer transition-colors ${currentTrack?.id === track.id ? 'bg-white/10 border-primary/50' : 'border-transparent'}`}
+                  className={`flex items-center gap-4 p-3 rounded-xl cursor-pointer transition-colors ${currentTrack && String(currentTrack.id) === String(track.id) ? 'bg-white/10 border-primary/50' : 'border-transparent'}`}
                   onClick={() => playTrack(track, tracks)}
                 >
                   <div className="w-8 text-center text-gray-500 font-medium text-sm">{i + 1}</div>
                   <div className="w-12 h-12 rounded-md overflow-hidden relative">
                     <img src={track.album?.cover_small || playlist?.picture_small} alt={track.title} className="w-full h-full object-cover"/>
-                    {currentTrack?.id === track.id && isPlaying && (
+                    {currentTrack && String(currentTrack.id) === String(track.id) && isPlaying && (
                       <div className="absolute inset-0 bg-black/50 flex items-center justify-center">
                         <span className="material-symbols-outlined text-primary">equalizer</span>
                       </div>
                     )}
                   </div>
                   <div className="flex-1 min-w-0">
-                    <h4 className={`font-bold truncate ${currentTrack?.id === track.id ? 'text-primary' : 'text-white'}`}>{track.title}</h4>
+                    <h4 className={`font-bold truncate ${currentTrack && String(currentTrack.id) === String(track.id) ? 'text-primary' : 'text-white'}`}>{track.title}</h4>
                     <p className="text-sm text-gray-400 truncate">{track.artist?.name}</p>
                   </div>
                   <div className="text-sm text-gray-500 mr-4">

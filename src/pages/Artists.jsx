@@ -172,7 +172,7 @@ export default function Artists() {
             className="relative w-full aspect-[21/9] md:aspect-[25/9] rounded-[2.5rem] overflow-hidden glass-card group cursor-pointer shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-white/5"
           >
             <img
-              className="w-full h-full object-cover scale-105 group-hover:scale-100 transition-transform duration-1000 opacity-80 mix-blend-luminosity"
+              className="w-full h-full object-cover scale-105 group-hover:scale-100 transition-transform duration-1000 opacity-80"
               alt={heroArtist.name}
               src={heroArtist.picture_xl || heroArtist.picture}
             />
@@ -221,7 +221,7 @@ export default function Artists() {
                 </div>
                 <div className="aspect-[4/5] rounded-[1.5rem] overflow-hidden mb-4 relative shadow-inner">
                   <img
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-90 mix-blend-luminosity group-hover:mix-blend-normal"
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-95 group-hover:opacity-100"
                     alt={artist.name}
                     src={artist.picture_xl || artist.picture}
                   />

@@ -223,7 +223,7 @@ export default function Trending() {
                     className="flex items-center gap-4 p-3 pr-6 rounded-2xl bg-[#0a0a0a]/50 hover:bg-white/10 transition-all duration-300 group cursor-pointer border border-white/5 hover:border-cyan-400/50 hover:shadow-[0_0_20px_rgba(34,211,238,0.1)] backdrop-blur-md"
                   >
                     <div className="flex flex-col items-center justify-center w-12 shrink-0">
-                      <span className={`text-2xl font-black transition-colors ${i < 3 ? (scope === 'global' ? 'text-purple-500' : 'text-cyan-400') : 'text-gray-600 group-hover:text-white'} ${currentTrack?.id === track.id ? 'text-cyan-400 drop-shadow-[0_0_8px_rgba(34,211,238,0.8)]' : ''}`}>
+                      <span className={`text-2xl font-black transition-colors ${i < 3 ? (scope === 'global' ? 'text-purple-500' : 'text-cyan-400') : 'text-gray-600 group-hover:text-white'} ${currentTrack && String(currentTrack.id) === String(track.id) ? 'text-cyan-400 drop-shadow-[0_0_8px_rgba(34,211,238,0.8)]' : ''}`}>
                         {i + 1}
                       </span>
                     </div>
@@ -232,13 +232,13 @@ export default function Trending() {
                       <img src={track.album?.cover_small || track.album?.cover} alt={track.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
                       <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-[2px]">
                         <span className="material-symbols-outlined text-white text-3xl" style={{ fontVariationSettings: "'FILL' 1" }}>
-                          {currentTrack?.id === track.id && isPlaying ? 'pause' : 'play_arrow'}
+                          {currentTrack && String(currentTrack.id) === String(track.id) && isPlaying ? 'pause' : 'play_arrow'}
                         </span>
                       </div>
                     </div>
 
                     <div className="flex-1 min-w-0">
-                      <h3 className={`text-lg font-bold truncate transition-colors ${currentTrack?.id === track.id ? 'text-cyan-400' : 'text-white group-hover:text-cyan-400'}`}>
+                      <h3 className={`text-lg font-bold truncate transition-colors ${currentTrack && String(currentTrack.id) === String(track.id) ? 'text-cyan-400' : 'text-white group-hover:text-cyan-400'}`}>
                         {track.title}
                       </h3>
                       <p className="text-sm font-medium text-gray-400 truncate">{track.artist?.name}</p>

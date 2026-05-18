@@ -129,7 +129,7 @@ export const PlayerProvider = ({ children }) => {
       return;
     }
 
-    if (currentTrack?.id === trackToPlay.id) {
+    if (currentTrack && String(currentTrack.id) === String(trackToPlay.id)) {
       // Toggle play/pause if it's the same track
       togglePlay();
       return;
@@ -137,7 +137,7 @@ export const PlayerProvider = ({ children }) => {
 
     if (playableQueue.length > 0) {
       setQueue(playableQueue);
-      const index = playableQueue.findIndex(t => t.id === trackToPlay.id);
+      const index = playableQueue.findIndex(t => String(t.id) === String(trackToPlay.id));
       setCurrentIndex(index !== -1 ? index : 0);
     } else {
       // If no queue passed, just play it as a single track queue
@@ -234,10 +234,10 @@ export const PlayerProvider = ({ children }) => {
   const toggleLike = (track) => {
     if (!track) return;
     setLikes((prev) => {
-      const isLiked = prev.some(t => t.id === track.id);
+      const isLiked = prev.some(t => String(t.id) === String(track.id));
       let newLikes;
       if (isLiked) {
-        newLikes = prev.filter(t => t.id !== track.id);
+        newLikes = prev.filter(t => String(t.id) !== String(track.id));
       } else {
         newLikes = [track, ...prev];
       }
@@ -246,7 +246,7 @@ export const PlayerProvider = ({ children }) => {
     });
   };
 
-  const isLiked = (trackId) => likes.some(t => t.id === trackId);
+  const isLiked = (trackId) => likes.some(t => String(t.id) === String(trackId));
 
   // Format time (e.g., 0:30)
   const formatTime = (seconds) => {

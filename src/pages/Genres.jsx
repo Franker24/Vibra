@@ -95,7 +95,7 @@ export default function Genres() {
               <div className="absolute inset-0 bg-gradient-to-b from-transparent via-black/20 to-black/90 z-10"></div>
               {genre.picture_xl || genre.picture ? (
                 <img
-                  className="absolute inset-0 w-full h-full object-cover opacity-80 group-hover:scale-110 group-hover:opacity-100 transition-all duration-700 md:mix-blend-luminosity group-hover:mix-blend-normal"
+                  className="absolute inset-0 w-full h-full object-cover opacity-85 group-hover:scale-110 group-hover:opacity-100 transition-all duration-700"
                   alt={genre.name}
                   src={genre.picture_medium || genre.picture_xl || genre.picture}
                 />

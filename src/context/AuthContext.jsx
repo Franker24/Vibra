@@ -69,14 +69,12 @@ export function AuthProvider({ children }) {
   };
 
   const updateUser = (updates) => {
-    setUser((current) => {
-      const nextUser = {
-        ...(current || mockUser),
-        ...updates
-      };
-      localStorage.setItem('vibra_user', JSON.stringify(nextUser));
-      return nextUser;
-    });
+    const nextUser = {
+      ...(user || mockUser),
+      ...updates
+    };
+    setUser(nextUser);
+    localStorage.setItem('vibra_user', JSON.stringify(nextUser));
   };
 
   const clearData = () => {
