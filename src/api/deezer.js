@@ -4,6 +4,9 @@ const PROXY_URL = 'https://corsproxy.io/?';
 const BASE_URL = 'https://api.deezer.com';
 const DEFAULT_LIMIT = 100;
 
+const isLocalDev = import.meta.env.DEV || ['localhost', '127.0.0.1'].includes(window.location.hostname);
+const isDesktop = Boolean(window.vibraDesktop?.isDesktop);
+
 const withLimit = (endpoint, limit = DEFAULT_LIMIT) => {
   if (!limit) return endpoint;
   const separator = endpoint.includes('?') ? '&' : '?';
@@ -12,7 +15,11 @@ const withLimit = (endpoint, limit = DEFAULT_LIMIT) => {
 
 const fetchDeezer = async (endpoint) => {
   try {
-    const response = await fetch(`${PROXY_URL}${encodeURIComponent(`${BASE_URL}${endpoint}`)}`);
+    const url = isLocalDev || isDesktop
+      ? `${PROXY_URL}${encodeURIComponent(`${BASE_URL}${endpoint}`)}`
+      : `/api/deezer?endpoint=${encodeURIComponent(endpoint)}`;
+
+    const response = await fetch(url);
     if (!response.ok) {
       throw new Error(`Deezer API Error: ${response.status}`);
     }
