@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-background text-on-surface font-body-md selection:bg-secondary-container selection:text-on-secondary-container min-h-screen;
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  .glass-panel, .glass-card {
+    @apply bg-[#121212]/60 backdrop-blur-[20px] border border-white/10;
+  }
+}
+
+.visualizer-bar {
+  width: 4px;
+  background: linear-gradient(to top, #00dbe9, #b3c5ff);
+  border-radius: 2px;
+}
+
+.particle-bg {
+  background-image: radial-gradient(circle at 50% 50%, rgba(0, 219, 233, 0.05) 0%, transparent 70%);
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+
+.genre-card-hover:hover {
+  transform: scale(1.02);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.neon-hover:hover {
+  box-shadow: 0 0 20px rgba(0, 219, 233, 0.4);
+  border-color: #00dbe9;
+}
+
+.verified-glow {
+  filter: drop-shadow(0 0 8px rgba(0, 238, 252, 0.8));
+}
+
+.bento-card {
+  background: #121212;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.3s ease;
+}
+
+.bento-card:hover {
+  transform: scale(1.02);
+  border-color: rgba(0, 219, 233, 0.3);
+  box-shadow: 0 0 20px rgba(0, 219, 233, 0.1);
+}
+
+.heat-cell {
+  aspect-ratio: 1;
+  border-radius: 2px;
+}
+
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  display: inline-block;
+  line-height: 1;
+  text-transform: none;
+  letter-spacing: normal;
+  word-wrap: normal;
+  white-space: nowrap;
+  direction: ltr;
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar for IE, Edge and Firefox */
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.1);
+  border-radius: 4px;
+}
