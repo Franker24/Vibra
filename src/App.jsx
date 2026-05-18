@@ -1,6 +1,6 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Layout from './components/layout/Layout';
-import Landing from './pages/Landing';
+/*import Landing from './pages/Landing';*/
 import Discover from './pages/Discover';
 import Genres from './pages/Genres';
 import GenreDetail from './pages/GenreDetail';
