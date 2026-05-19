@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { deezerApi } from '../api/deezer';
 import { usePlayer } from '../context/PlayerContext';
 import AnimatedTitle from '../components/ui/AnimatedTitle';
+import { useI18n } from '../context/I18nContext';
 
 const heatMapCells = Array.from({ length: 48 }).map(() => ({
   delay: Math.random() * 2,
@@ -11,6 +12,7 @@ const heatMapCells = Array.from({ length: 48 }).map(() => ({
 }));
 
 export default function Trending() {
+  const { t } = useI18n();
   const [scope, setScope] = useState('global'); // 'global' o 'local'
   const [loading, setLoading] = useState(true);
   const [dataDB, setDataDB] = useState({ global: null, local: null });
@@ -107,10 +109,10 @@ export default function Trending() {
             <span className="text-xs font-bold tracking-widest text-red-400 uppercase">Live Data</span>
           </div>
           <AnimatedTitle accent="from-white via-red-100 to-cyan-300">
-            {scope === 'local' ? 'Trending Argentina' : 'Trending Now'}
+            {scope === 'local' ? (t('trending') + ' Argentina') : t('trendingNow')}
           </AnimatedTitle>
           <p className="text-lg text-gray-400 mt-2">
-            {scope === 'global' ? 'The frequencies shaping the world today.' : 'Los sonidos que dominan Argentina.'}
+            {scope === 'global' ? t('findYourFrequency') : 'Los sonidos que dominan Argentina.'}
           </p>
         </motion.div>
 

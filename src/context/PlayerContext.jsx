@@ -1,10 +1,12 @@
 import { createContext, useContext, useState, useRef, useEffect } from 'react';
+import { useAuth } from './AuthContext';
 
 const PlayerContext = createContext();
 
 export const usePlayer = () => useContext(PlayerContext);
 
 export const PlayerProvider = ({ children }) => {
+  const { addNotification } = useAuth();
   const [currentTrack, setCurrentTrack] = useState(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -109,6 +111,9 @@ export const PlayerProvider = ({ children }) => {
     setProgress(0);
     
     addToHistory(track);
+    if (addNotification) {
+      addNotification('Now Playing', `Started listening to "${track.title}" by ${track.artist?.name || 'Unknown Artist'}.`, 'music');
+    }
     
     if (audioRef.current) {
       audioRef.current.src = track.preview;
@@ -230,7 +235,6 @@ export const PlayerProvider = ({ children }) => {
   const toggleShuffle = () => setIsShuffle(!isShuffle);
   const toggleRepeat = () => setIsRepeat(!isRepeat);
 
-  // Toggle Like Status
   const toggleLike = (track) => {
     if (!track) return;
     setLikes((prev) => {
@@ -238,8 +242,14 @@ export const PlayerProvider = ({ children }) => {
       let newLikes;
       if (isLiked) {
         newLikes = prev.filter(t => String(t.id) !== String(track.id));
+        if (addNotification) {
+          addNotification('Removed from Likes', `Removed "${track.title}" from your Liked Songs.`, 'like');
+        }
       } else {
         newLikes = [track, ...prev];
+        if (addNotification) {
+          addNotification('Added to Likes', `Added "${track.title}" by ${track.artist?.name || 'Unknown Artist'} to your Liked Songs.`, 'like');
+        }
       }
       localStorage.setItem('vibra_likes', JSON.stringify(newLikes));
       return newLikes;

@@ -56,6 +56,11 @@ const dictionary = {
     searchResults: 'Search Results',
     resultsFor: 'Results for',
     tracks: 'Tracks',
+    discoverYourSound: 'Discover Your Sound',
+    trendingNow: 'Trending Now',
+    sonicGenres: 'Sonic Genres',
+    vibraLive: 'VIBRA LIVE',
+    madeForToday: 'Made for today',
   },
   es: {
     searchPlaceholder: 'Buscar artistas, canciones o géneros...',
@@ -110,6 +115,11 @@ const dictionary = {
     searchResults: 'Resultados',
     resultsFor: 'Resultados para',
     tracks: 'Canciones',
+    discoverYourSound: 'Descubrí Tu Sonido',
+    trendingNow: 'Tendencias Ahora',
+    sonicGenres: 'Géneros Sonoros',
+    vibraLive: 'VIBRA EN VIVO',
+    madeForToday: 'Hecho para hoy',
   },
 };
 

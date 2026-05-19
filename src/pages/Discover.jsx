@@ -5,6 +5,7 @@ import GlassCard from '../components/ui/GlassCard';
 import { deezerApi } from '../api/deezer';
 import { usePlayer } from '../context/PlayerContext';
 import AnimatedTitle from '../components/ui/AnimatedTitle';
+import { useI18n } from '../context/I18nContext';
 
 const MOODS = [
   { name: 'Chill Vibes', icon: 'coffee' },
@@ -15,6 +16,7 @@ const MOODS = [
 ];
 
 export default function Discover() {
+  const { t } = useI18n();
   const [data, setData] = useState({ heroTracks: [], playlists: [] });
   const [loading, setLoading] = useState(true);
   const [activeMood, setActiveMood] = useState(null);
@@ -124,8 +126,8 @@ export default function Discover() {
   return (
     <div className="py-xl overflow-x-hidden pb-32">
 
-      <AnimatedTitle className="px-margin-mobile md:px-margin-desktop mb-lg" align="left" eyebrow="Made for today">
-        Discover Your Sound
+      <AnimatedTitle className="px-margin-mobile md:px-margin-desktop mb-lg" align="left" eyebrow={t('madeForToday')}>
+        {t('discoverYourSound')}
       </AnimatedTitle>
 
       {/* FEATURED CAROUSEL SECTION */}

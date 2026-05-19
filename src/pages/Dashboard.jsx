@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, useRef } from 'react';
 import { useLocation, useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useAuth } from '../context/AuthContext';
@@ -87,12 +87,32 @@ function EditProfileModal({ user, onClose, onSave }) {
     type: user?.type || 'Pro Member',
     avatar: user?.avatar || '',
   });
+  const fileInputRef = useRef(null);
+
+  const handleFileChange = (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setForm(prev => ({ ...prev, avatar: reader.result }));
+      };
+      reader.readAsDataURL(file);
+    }
+  };
 
   const submit = (e) => {
     e.preventDefault();
     onSave(form);
     onClose();
   };
+
+  const presets = [
+    { name: 'Cyberpunk', url: 'https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?auto=format&fit=crop&w=150&q=80' },
+    { name: 'Retro Wave', url: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80' },
+    { name: 'Cosmic', url: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80' },
+    { name: 'Soundwave', url: 'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=150&q=80' },
+    { name: 'Acoustic', url: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80' }
+  ];
 
   return (
     <motion.div
@@ -121,10 +141,48 @@ function EditProfileModal({ user, onClose, onSave }) {
           </button>
         </div>
 
-        <div className="relative z-10 flex items-center gap-5 mb-8 bg-white/[0.02] border border-white/5 p-4 rounded-2xl">
-          <img src={form.avatar || 'https://via.placeholder.com/150'} alt="" className="w-16 h-16 rounded-full object-cover border border-white/10 shadow-lg bg-white/5" />
-          <div className="text-xs text-gray-400 leading-relaxed">
-            Your profile details are stored locally. Saving updates your dashboard info instantly across the platform.
+        <div className="relative z-10 flex items-center gap-5 mb-6 bg-white/[0.02] border border-white/5 p-4 rounded-3xl">
+          <div 
+            onClick={() => fileInputRef.current?.click()}
+            className="relative w-20 h-20 rounded-full cursor-pointer group/avatar overflow-hidden border-2 border-purple-500/50 hover:border-cyan-400 shadow-xl shrink-0 transition-all duration-300"
+            title="Click to upload profile photo"
+          >
+            <img src={form.avatar || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&q=80'} alt="Avatar Preview" className="w-full h-full object-cover transition-transform duration-300 group-hover/avatar:scale-110" />
+            <div className="absolute inset-0 bg-black/60 opacity-0 group-hover/avatar:opacity-100 flex flex-col items-center justify-center transition-opacity duration-300">
+              <span className="material-symbols-outlined text-white text-lg">photo_camera</span>
+              <span className="text-[9px] text-gray-300 font-bold uppercase tracking-wider mt-0.5">Upload</span>
+            </div>
+          </div>
+          <div className="flex-1 min-w-0">
+            <h4 className="text-sm font-bold text-white mb-1">Profile Photo</h4>
+            <p className="text-xs text-gray-400 leading-relaxed">
+              Click the avatar to select an image from your device, pick a preset below, or paste a URL.
+            </p>
+          </div>
+          <input 
+            type="file" 
+            ref={fileInputRef} 
+            onChange={handleFileChange} 
+            accept="image/*" 
+            className="hidden" 
+          />
+        </div>
+
+        {/* Preset Selectors */}
+        <div className="relative z-10 mb-6">
+          <span className="text-xs font-black uppercase tracking-wider text-gray-400 ml-1 block mb-2">Preset Avatars</span>
+          <div className="flex gap-3 overflow-x-auto pb-1">
+            {presets.map((preset) => (
+              <button
+                key={preset.name}
+                type="button"
+                onClick={() => setForm({ ...form, avatar: preset.url })}
+                className={`relative w-10 h-10 rounded-full overflow-hidden border-2 shrink-0 transition-all duration-300 hover:scale-105 ${form.avatar === preset.url ? 'border-cyan-400 scale-105 shadow-[0_0_10px_rgba(34,211,238,0.5)]' : 'border-white/10 hover:border-white/30'}`}
+                title={preset.name}
+              >
+                <img src={preset.url} alt={preset.name} className="w-full h-full object-cover" />
+              </button>
+            ))}
           </div>
         </div>
 

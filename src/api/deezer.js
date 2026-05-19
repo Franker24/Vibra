@@ -49,6 +49,7 @@ export const deezerApi = {
   getPlaylistTracks: (id, limit = DEFAULT_LIMIT) => fetchDeezer(withLimit(`/playlist/${id}/tracks`, limit)),
   getArtistAlbums: (id, limit = 50) => fetchDeezer(withLimit(`/artist/${id}/albums`, limit)),
   getArtistTopTracks: (id, limit = 50) => fetchDeezer(withLimit(`/artist/${id}/top`, limit)),
+  getArtistRelated: (id, limit = 50) => fetchDeezer(withLimit(`/artist/${id}/related`, limit)),
   
   // Genres
   getGenres: () => fetchDeezer('/genre'),

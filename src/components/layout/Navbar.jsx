@@ -17,7 +17,8 @@ export default function Navbar() {
     themeColor, setThemeColor,
     highQuality, setHighQuality,
     dataSaver, setDataSaver,
-    crossfade, setCrossfade
+    crossfade, setCrossfade,
+    notifications, markAllNotificationsAsRead, deleteNotification
   } = useAuth();
   const { language, toggleLanguage, t } = useI18n();
   
@@ -25,6 +26,8 @@ export default function Navbar() {
   const notifRef = useRef(null);
   const settingsRef = useRef(null);
   const profileRef = useRef(null);
+
+  const unreadCount = notifications.filter(n => !n.read).length;
 
   // Close dropdowns when clicking outside
   useEffect(() => {
@@ -107,7 +110,9 @@ export default function Navbar() {
               className="relative flex items-center justify-center w-10 h-10 rounded-full text-gray-300 hover:text-white hover:bg-white/10 transition-all duration-300 group"
             >
               <span className="material-symbols-outlined text-xl group-hover:scale-110 transition-transform">notifications</span>
-              <span className="absolute top-2 right-2 w-2 h-2 bg-pink-500 rounded-full shadow-[0_0_8px_rgba(236,72,153,0.8)]"></span>
+              {unreadCount > 0 && (
+                <span className="absolute top-2 right-2 w-2.5 h-2.5 bg-pink-500 rounded-full shadow-[0_0_8px_rgba(236,72,153,0.8)] animate-pulse"></span>
+              )}
             </button>
 
             <AnimatePresence>
@@ -118,32 +123,57 @@ export default function Navbar() {
                   exit={{ opacity: 0, y: 10, scale: 0.95 }}
                   className="absolute right-0 mt-2 w-80 bg-[#121212] border border-white/10 rounded-2xl shadow-2xl overflow-hidden z-50"
                 >
-                  <div className="p-4 border-b border-white/10">
-                    <h3 className="font-bold text-white">{t('notifications')}</h3>
+                  <div className="p-4 border-b border-white/10 flex justify-between items-center bg-black/20">
+                    <h3 className="font-bold text-white flex items-center gap-2">
+                      {t('notifications')}
+                      {unreadCount > 0 && (
+                        <span className="text-[10px] px-2 py-0.5 rounded-full bg-pink-500/20 text-pink-400 border border-pink-500/30">
+                          {unreadCount} new
+                        </span>
+                      )}
+                    </h3>
                   </div>
-                  <div className="max-h-80 overflow-y-auto">
-                    <div className="p-4 hover:bg-white/5 cursor-pointer border-b border-white/5 flex gap-3 transition-colors">
-                      <div className="w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center shrink-0">
-                        <span className="material-symbols-outlined text-purple-500">album</span>
+                  <div className="max-h-80 overflow-y-auto divide-y divide-white/5">
+                    {notifications.length === 0 ? (
+                      <div className="p-8 text-center text-gray-500 flex flex-col items-center gap-2">
+                        <span className="material-symbols-outlined text-4xl">notifications_off</span>
+                        <p className="text-sm font-medium">No new notifications</p>
                       </div>
-                      <div>
-                        <p className="text-sm text-white font-medium">New Release from Daft Punk</p>
-                        <p className="text-xs text-gray-400 mt-1">Check out their latest remastered track!</p>
-                      </div>
+                    ) : (
+                      notifications.map(notif => (
+                        <div 
+                          key={notif.id} 
+                          className={`p-4 hover:bg-white/5 cursor-pointer flex gap-3 transition-colors relative group/item ${!notif.read ? 'bg-white/[0.02]' : ''}`}
+                        >
+                          <div className={`w-10 h-10 rounded-full ${notif.bgColor} flex items-center justify-center shrink-0`}>
+                            <span className={`material-symbols-outlined ${notif.iconColor}`}>{notif.icon}</span>
+                          </div>
+                          <div className="flex-1 min-w-0 pr-4">
+                            <p className={`text-sm font-medium truncate ${!notif.read ? 'text-white' : 'text-gray-300'}`}>{notif.title}</p>
+                            <p className="text-xs text-gray-400 mt-1 line-clamp-2">{notif.message}</p>
+                            <span className="text-[10px] text-gray-500 mt-1 block">{notif.time}</span>
+                          </div>
+                          <button 
+                            onClick={(e) => { e.stopPropagation(); deleteNotification(notif.id); }}
+                            className="absolute right-3 top-4 text-gray-600 hover:text-red-400 opacity-0 group-hover/item:opacity-100 transition-opacity"
+                            title="Delete"
+                          >
+                            <span className="material-symbols-outlined text-[18px]">close</span>
+                          </button>
+                        </div>
+                      ))
+                    )}
+                  </div>
+                  {notifications.length > 0 && (
+                    <div className="p-3 text-center border-t border-white/10 bg-black/10">
+                      <button 
+                        onClick={() => { markAllNotificationsAsRead(); }}
+                        className="text-xs font-bold text-gray-400 hover:text-white transition-colors"
+                      >
+                        {t('markAllRead')}
+                      </button>
                     </div>
-                    <div className="p-4 hover:bg-white/5 cursor-pointer flex gap-3 transition-colors">
-                      <div className="w-10 h-10 rounded-full bg-cyan-500/20 flex items-center justify-center shrink-0">
-                        <span className="material-symbols-outlined text-cyan-400">trending_up</span>
-                      </div>
-                      <div>
-                        <p className="text-sm text-white font-medium">Your playlist is gaining traction</p>
-                        <p className="text-xs text-gray-400 mt-1">"Late Night Vibes" has 50 new saves.</p>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="p-3 text-center border-t border-white/10">
-                    <button className="text-xs font-bold text-gray-400 hover:text-white transition-colors">{t('markAllRead')}</button>
-                  </div>
+                  )}
                 </motion.div>
               )}
             </AnimatePresence>

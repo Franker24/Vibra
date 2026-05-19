@@ -3,8 +3,10 @@ import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { deezerApi } from '../api/deezer';
 import AnimatedTitle from '../components/ui/AnimatedTitle';
+import { useI18n } from '../context/I18nContext';
 
 export default function Genres() {
+  const { t } = useI18n();
   const [genres, setGenres] = useState([]);
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
@@ -67,7 +69,7 @@ export default function Genres() {
           <span className="text-xs font-bold tracking-widest text-gray-300 uppercase">Explore Vibes</span>
         </div>
         <AnimatedTitle className="mb-4" accent="from-white via-purple-200 to-cyan-300">
-          Sonic Genres
+          {t('sonicGenres')}
         </AnimatedTitle>
         <p className="text-lg text-gray-400 max-w-2xl leading-relaxed">
           Dive into the sonic spectrum. From the industrial depths of Techno to the ethereal clouds of Ambient, find your frequency.

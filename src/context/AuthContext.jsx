@@ -13,8 +13,34 @@ export function AuthProvider({ children }) {
     joinDate: '2023-01-15'
   };
 
+  const defaultNotifications = [
+    {
+      id: 'welcome_01',
+      type: 'welcome',
+      title: 'Welcome to Vibra!',
+      message: 'Discover your sound with millions of tracks and dynamic playlists.',
+      icon: 'graphic_eq',
+      iconColor: 'text-purple-500',
+      bgColor: 'bg-purple-500/20',
+      time: 'Just now',
+      read: false
+    },
+    {
+      id: 'welcome_02',
+      type: 'pro',
+      title: 'Premium Streaming Active',
+      message: 'You have access to 320kbps High Fidelity audio. Enjoy the studio quality!',
+      icon: 'high_quality',
+      iconColor: 'text-cyan-400',
+      bgColor: 'bg-cyan-500/20',
+      time: '5m ago',
+      read: false
+    }
+  ];
+
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [notifications, setNotifications] = useState(defaultNotifications);
 
   // Settings
   const [highQuality, setHighQuality] = useState(true);
@@ -27,6 +53,11 @@ export function AuthProvider({ children }) {
     const storedUser = localStorage.getItem('vibra_user');
     if (storedUser) {
       setUser(JSON.parse(storedUser));
+    }
+
+    const savedNotifs = localStorage.getItem('vibra_notifications');
+    if (savedNotifs) {
+      setNotifications(JSON.parse(savedNotifs));
     }
     
     const settings = localStorage.getItem('vibra_settings');
@@ -53,6 +84,56 @@ export function AuthProvider({ children }) {
     }
   }, [highQuality, dataSaver, crossfade, themeColor, loading]);
 
+  // Save notifications
+  useEffect(() => {
+    if (!loading) {
+      localStorage.setItem('vibra_notifications', JSON.stringify(notifications));
+    }
+  }, [notifications, loading]);
+
+  const addNotification = (title, message, type = 'info') => {
+    const iconMap = {
+      welcome: 'graphic_eq',
+      pro: 'high_quality',
+      info: 'info',
+      like: 'favorite',
+      music: 'album',
+      settings: 'settings',
+      profile: 'person'
+    };
+    const colorMap = {
+      welcome: { text: 'text-purple-500', bg: 'bg-purple-500/20' },
+      pro: { text: 'text-cyan-400', bg: 'bg-cyan-500/20' },
+      info: { text: 'text-blue-400', bg: 'bg-blue-500/20' },
+      like: { text: 'text-pink-500', bg: 'bg-pink-500/20' },
+      music: { text: 'text-yellow-400', bg: 'bg-yellow-500/20' },
+      settings: { text: 'text-emerald-400', bg: 'bg-emerald-500/20' },
+      profile: { text: 'text-indigo-400', bg: 'bg-indigo-500/20' }
+    };
+
+    const newNotif = {
+      id: `notif_${Date.now()}`,
+      type,
+      title,
+      message,
+      icon: iconMap[type] || 'info',
+      iconColor: colorMap[type]?.text || 'text-blue-400',
+      bgColor: colorMap[type]?.bg || 'bg-blue-500/20',
+      time: 'Just now',
+      read: false
+    };
+
+    setNotifications(prev => [newNotif, ...prev].slice(0, 25)); // Cap at 25
+  };
+
+  const markAllNotificationsAsRead = () => {
+    setNotifications(prev => prev.map(n => ({ ...n, read: true })));
+  };
+
+  const deleteNotification = (id) => {
+    setNotifications(prev => prev.filter(n => n.id !== id));
+  };
+
   const login = (credentials) => {
     const newUser = {
       ...mockUser,
@@ -61,11 +142,13 @@ export function AuthProvider({ children }) {
     };
     setUser(newUser);
     localStorage.setItem('vibra_user', JSON.stringify(newUser));
+    addNotification('Access Granted', `Welcome back, ${newUser.name}!`, 'profile');
   };
 
   const logout = () => {
     setUser(null);
     localStorage.removeItem('vibra_user');
+    addNotification('Session Closed', 'You have been successfully logged out.', 'info');
   };
 
   const updateUser = (updates) => {
@@ -75,12 +158,14 @@ export function AuthProvider({ children }) {
     };
     setUser(nextUser);
     localStorage.setItem('vibra_user', JSON.stringify(nextUser));
+    addNotification('Profile Updated', 'Your profile details and settings have been saved.', 'profile');
   };
 
   const clearData = () => {
     localStorage.removeItem('vibra_history');
     localStorage.removeItem('vibra_likes');
-    // We can dispatch a custom event to notify other components if needed
+    localStorage.removeItem('vibra_notifications');
+    setNotifications([]);
     window.dispatchEvent(new Event('vibra_data_cleared'));
   };
 
@@ -90,7 +175,8 @@ export function AuthProvider({ children }) {
       themeColor, setThemeColor,
       highQuality, setHighQuality,
       dataSaver, setDataSaver,
-      crossfade, setCrossfade
+      crossfade, setCrossfade,
+      notifications, addNotification, markAllNotificationsAsRead, deleteNotification
     }}>
       {children}
     </AuthContext.Provider>

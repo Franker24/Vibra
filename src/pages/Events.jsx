@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { deezerApi } from '../api/deezer';
+import AnimatedTitle from '../components/ui/AnimatedTitle';
+import { useI18n } from '../context/I18nContext';
 
 const CATEGORIES = ['All', 'Global Tour', 'Local', 'Festival', 'Virtual'];
 
@@ -8,6 +10,7 @@ const CITIES = ["Tokyo", "Berlin", "London", "Miami", "Decentraland", "Ibiza", "
 const VENUES = ["Neon Dome", "Kraftwerk", "The Printworks", "Ultra Bay", "Metaverse Fest", "Amnesia", "Movistar Arena", "ADE", "Madison Square", "Stade de France"];
 
 export default function Events() {
+  const { t } = useI18n();
   const [events, setEvents] = useState([]);
   const [loading, setLoading] = useState(true);
   const [activeFilter, setActiveFilter] = useState('All');
@@ -96,9 +99,9 @@ export default function Events() {
         className="mb-12 text-center md:text-left flex flex-col md:flex-row md:items-end justify-between gap-6"
       >
         <div>
-          <h1 className="text-5xl md:text-7xl font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-400 tracking-tighter">
-            VIBRA LIVE
-          </h1>
+          <AnimatedTitle align="left" eyebrow="Live Experiences" accent="from-purple-500 to-cyan-400">
+            {t('vibraLive')}
+          </AnimatedTitle>
           <p className="text-lg text-gray-400 mt-2 max-w-2xl">
             Experience the frequencies live. Secure your pass to the most immersive sonic events on the planet.
           </p>

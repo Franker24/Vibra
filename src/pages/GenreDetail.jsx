@@ -3,6 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { deezerApi } from '../api/deezer';
 import { usePlayer } from '../context/PlayerContext';
+import AnimatedTitle from '../components/ui/AnimatedTitle';
 
 export default function GenreDetail() {
   const { id } = useParams();
@@ -93,9 +94,10 @@ export default function GenreDetail() {
               <span className="material-symbols-outlined">arrow_back</span>
             </button>
 
-            <div className="absolute bottom-10 left-10">
-              <span className="text-sm font-bold text-purple-400 tracking-widest uppercase mb-2 block">Genre</span>
-              <h1 className="text-5xl md:text-7xl font-black text-white">{genreInfo.name}</h1>
+            <div className="absolute bottom-10 left-10 max-w-[calc(100%-40px)]">
+              <AnimatedTitle align="left" eyebrow="Genre" accent="from-white via-purple-300 to-cyan-400" className="text-4xl md:text-6xl mb-0">
+                {genreInfo.name}
+              </AnimatedTitle>
             </div>
           </motion.div>
         </section>
@@ -105,10 +107,9 @@ export default function GenreDetail() {
         
         {/* LEFT COL: TOP TRACKS */}
         <div className="lg:col-span-1">
-          <h2 className="text-2xl font-bold text-white mb-6 flex items-center gap-2">
-             <span className="material-symbols-outlined text-purple-500">play_circle</span>
-             Essential Tracks
-          </h2>
+          <AnimatedTitle align="left" eyebrow="Tracks" accent="from-purple-400 to-pink-500" className="mb-6">
+            Essential Tracks
+          </AnimatedTitle>
           
           {tracks.length === 0 ? (
             <p className="text-gray-400">No tracks available.</p>
@@ -147,10 +148,9 @@ export default function GenreDetail() {
 
         {/* RIGHT COL: TOP ARTISTS GRID */}
         <div className="lg:col-span-2">
-          <h2 className="text-2xl font-bold text-white mb-6 flex items-center gap-2">
-             <span className="material-symbols-outlined text-cyan-400">artist</span>
-             Top Artists
-          </h2>
+          <AnimatedTitle align="left" eyebrow="Spotlight" accent="from-cyan-400 to-purple-500" className="mb-6">
+            Top Artists
+          </AnimatedTitle>
           
           {artists.length === 0 ? (
             <p className="text-gray-400">No artists found for this genre.</p>

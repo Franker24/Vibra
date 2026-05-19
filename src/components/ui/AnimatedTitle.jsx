@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 
 export default function AnimatedTitle({
@@ -9,68 +9,60 @@ export default function AnimatedTitle({
   accent = 'from-cyan-300 via-white to-fuchsia-300',
 }) {
   const wrapRef = useRef(null);
-  const titleRef = useRef(null);
   const glowRef = useRef(null);
-  const [hasAnimated, setHasAnimated] = useState(false);
+
+  // Convert children to a stable string key to trigger animation on change
+  const textString = typeof children === 'string'
+    ? children
+    : (Array.isArray(children) ? children.join('') : String(children || ''));
+
+  const words = textString.split(' ');
 
   useEffect(() => {
     const root = wrapRef.current;
-    const title = titleRef.current;
     const glow = glowRef.current;
-    if (!root || !title) return;
+    if (!root) return;
 
-    // Split text into words/letters for beautiful stagger effect
-    const textContent = title.textContent || '';
-    const words = textContent.split(' ');
-    
-    // We recreate the children as HTML spans for stagger
-    title.innerHTML = words
-      .map(
-        (word) =>
-          `<span class="inline-block whitespace-nowrap overflow-hidden py-2 mr-3 leading-none"><span class="title-letter inline-block translate-y-[120%] opacity-0 filter blur-[4px]">${word}</span></span>`
-      )
-      .join('');
+    const letters = root.querySelectorAll('.title-letter');
+    if (letters.length === 0) return;
 
-    const letters = title.querySelectorAll('.title-letter');
+    // Reset styles to initial hidden state before animating (GSAP handles the initial hidden state instantly)
+    gsap.set(letters, {
+      y: '100%',
+      opacity: 0,
+      filter: 'blur(4px)',
+    });
 
-    // Entrance animation trigger using IntersectionObserver
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting && !hasAnimated) {
-            setHasAnimated(true);
-            gsap.to(letters, {
-              y: 0,
-              opacity: 1,
-              filter: 'blur(0px)',
-              duration: 1.0,
-              stagger: 0.08,
-              ease: 'power4.out',
-              overwrite: 'auto',
-            });
-            // Fade in and pulse the glow slightly
-            if (glow) {
-              gsap.fromTo(
-                glow,
-                { scale: 0.8, opacity: 0 },
-                { scale: 1.1, opacity: 0.6, duration: 1.5, ease: 'power2.out' }
-              );
-            }
-          }
-        });
-      },
-      { threshold: 0.1 }
-    );
+    if (glow) {
+      gsap.set(glow, { scale: 0.8, opacity: 0 });
+    }
 
-    observer.observe(root);
+    // Run entrance stagger animation immediately on mount or text update
+    gsap.to(letters, {
+      y: 0,
+      opacity: 1,
+      filter: 'blur(0px)',
+      duration: 0.8,
+      stagger: 0.05,
+      ease: 'power3.out',
+      overwrite: 'auto',
+    });
+
+    if (glow) {
+      gsap.to(glow, {
+        scale: 1.1,
+        opacity: 0.6,
+        duration: 1.2,
+        ease: 'power2.out',
+      });
+    }
 
     // Mouse movement magnetic/parallax tracking reaction
     const handleMove = (event) => {
       const rect = root.getBoundingClientRect();
-      const x = ((event.clientX - rect.left) / rect.width - 0.5) * 24; // Magnetic push
-      const y = ((event.clientY - rect.top) / rect.height - 0.5) * -16;
+      const x = ((event.clientX - rect.left) / rect.width - 0.5) * 20; // Magnetic push
+      const y = ((event.clientY - rect.top) / rect.height - 0.5) * -12;
 
-      // Magnetic effect on individual words or entire title
       gsap.to(letters, {
         x: x * 0.45,
         y: y * 0.45,
@@ -86,10 +78,10 @@ export default function AnimatedTitle({
 
       if (glow) {
         gsap.to(glow, {
-          x: x * 2.5,
-          y: y * 2.5,
+          x: x * 2.0,
+          y: y * 2.0,
           opacity: 0.9,
-          scale: 1.25,
+          scale: 1.2,
           duration: 0.5,
           ease: 'power2.out',
         });
@@ -102,7 +94,7 @@ export default function AnimatedTitle({
         y: 0,
         rotateX: 0,
         rotateY: 0,
-        duration: 0.85,
+        duration: 0.8,
         stagger: 0.01,
         ease: 'elastic.out(1, 0.5)',
       });
@@ -113,7 +105,7 @@ export default function AnimatedTitle({
           y: 0,
           opacity: 0.5,
           scale: 1.0,
-          duration: 0.8,
+          duration: 0.7,
           ease: 'power2.out',
         });
       }
@@ -123,11 +115,10 @@ export default function AnimatedTitle({
     root.addEventListener('mouseleave', handleLeave);
 
     return () => {
-      observer.disconnect();
       root.removeEventListener('mousemove', handleMove);
       root.removeEventListener('mouseleave', handleLeave);
     };
-  }, [children, hasAnimated]);
+  }, [textString]);
 
   return (
     <div ref={wrapRef} className={`relative select-none ${align === 'center' ? 'text-center' : ''} ${className}`}>
@@ -141,10 +132,18 @@ export default function AnimatedTitle({
         </p>
       )}
       <h1
-        ref={titleRef}
-        className={`relative z-10 text-4xl md:text-6xl font-black tracking-normal leading-[0.95] text-transparent bg-clip-text bg-gradient-to-r ${accent}`}
+        className="relative z-10 text-4xl md:text-6xl font-black tracking-normal leading-[0.95] text-white"
       >
-        {children}
+        {words.map((word, wordIndex) => (
+          <span
+            key={`${word}-${wordIndex}`}
+            className="inline-block whitespace-nowrap overflow-hidden py-1 mr-3 leading-none shrink-0"
+          >
+            <span className={`title-letter inline-block will-change-transform text-transparent bg-clip-text bg-gradient-to-r ${accent}`}>
+              {word}
+            </span>
+          </span>
+        ))}
       </h1>
     </div>
   );

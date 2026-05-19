@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { deezerApi } from '../api/deezer';
 import { usePlayer } from '../context/PlayerContext';
+import AnimatedTitle from '../components/ui/AnimatedTitle';
 
 export default function Artists() {
   const [data, setData] = useState({
@@ -52,7 +53,7 @@ export default function Artists() {
 
         // 3. Similares (Basado en el currentTrack o el primer artista del chart)
         const topArtistId = chartData.data[0].id;
-        const similarData = await fetch(`https://corsproxy.io/?${encodeURIComponent(`https://api.deezer.com/artist/${topArtistId}/related`)}`).then(res => res.json());
+        const similarData = await deezerApi.getArtistRelated(topArtistId, 6);
 
         setData({
           main: chartData.data,
@@ -77,7 +78,7 @@ export default function Artists() {
     
     const fetchSimilarToCurrent = async () => {
       try {
-        const similarData = await fetch(`https://corsproxy.io/?${encodeURIComponent(`https://api.deezer.com/artist/${currentTrack.artist.id}/related`)}`).then(res => res.json());
+        const similarData = await deezerApi.getArtistRelated(currentTrack.artist.id, 6);
         if (similarData.data) {
           setData(prev => ({
             ...prev,
@@ -203,11 +204,9 @@ export default function Artists() {
       {/* 2. TRENDING STARS - Rediseñado a Sleek Cards */}
       {topStars.length > 0 && (
         <section className="px-4 md:px-10 py-6">
-          <h2 className="text-3xl font-bold mb-lg flex items-center gap-md text-white">
-            <span className="material-symbols-outlined text-purple-500">stars</span>
+          <AnimatedTitle align="left" eyebrow="Spotlight" accent="from-purple-400 to-pink-500" className="mb-lg">
             Trending Stars
-            <span className="h-px flex-1 bg-white/10"></span>
-          </h2>
+          </AnimatedTitle>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {topStars.map((artist, index) => (
               <motion.div 
@@ -252,7 +251,9 @@ export default function Artists() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-100px" }}
           >
-            <h2 className="text-3xl font-bold mb-sm text-white">Top Global</h2>
+            <AnimatedTitle accent="from-cyan-400 to-purple-500" className="mb-2">
+              Top Global
+            </AnimatedTitle>
             <p className="text-gray-400 mb-lg">Los artistas más escuchados del momento.</p>
 
             <div className="flex flex-col gap-3">
@@ -290,10 +291,9 @@ export default function Artists() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
             >
-              <h2 className="text-2xl font-bold mb-sm text-white flex items-center gap-2">
-                <span className="material-symbols-outlined text-primary bg-primary/20 p-2 rounded-full">radar</span>
+              <AnimatedTitle eyebrow="Radar" accent="from-purple-400 to-cyan-300" className="mb-2">
                 Radar Vibra
-              </h2>
+              </AnimatedTitle>
               <p className="text-gray-400 text-sm mb-6">Nuevos talentos indie despegando.</p>
 
               <div 

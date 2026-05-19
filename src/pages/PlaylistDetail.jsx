@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { deezerApi } from '../api/deezer';
 import { usePlayer } from '../context/PlayerContext';
 import GlassCard from '../components/ui/GlassCard';
+import AnimatedTitle from '../components/ui/AnimatedTitle';
 
 export default function PlaylistDetail() {
   const { id } = useParams();
@@ -75,9 +76,10 @@ export default function PlaylistDetail() {
               <div className="w-32 h-32 md:w-48 md:h-48 shrink-0 rounded-xl overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
                  <img src={playlist.picture_medium || playlist.picture} alt={playlist.title} className="w-full h-full object-cover"/>
               </div>
-              <div>
-                <span className="text-sm font-bold text-primary tracking-widest uppercase mb-2 block">Playlist</span>
-                <h1 className="text-4xl md:text-6xl font-black text-white drop-shadow-lg mb-2">{playlist.title}</h1>
+              <div className="flex-1 min-w-0 max-w-full">
+                <AnimatedTitle align="left" eyebrow="Playlist" accent="from-white via-cyan-300 to-purple-400" className="text-3xl md:text-5xl mb-2">
+                  {playlist.title}
+                </AnimatedTitle>
                 <p className="text-gray-300 font-medium">{playlist.description}</p>
                 <p className="text-gray-400 text-sm mt-2">{tracks.length} playable previews • {playlist.fans} fans</p>
               </div>
@@ -88,16 +90,18 @@ export default function PlaylistDetail() {
 
       {/* TRACKS LIST */}
       <section className="px-margin-mobile md:px-margin-desktop">
-        <div className="flex items-center gap-4 mb-8">
+        <div className="flex items-center gap-6 mb-8">
            <button 
               onClick={() => tracks.length > 0 && playTrack(tracks[0], tracks)}
-              className="w-14 h-14 rounded-full bg-primary text-[#0a0a0a] flex items-center justify-center hover:scale-105 active:scale-95 transition-all shadow-[0_0_20px_rgba(0,238,252,0.4)]"
+              className="w-14 h-14 rounded-full bg-primary text-[#0a0a0a] flex items-center justify-center hover:scale-105 active:scale-95 transition-all shadow-[0_0_20px_rgba(0,238,252,0.4)] shrink-0"
             >
               <span className="material-symbols-outlined text-3xl" style={{ fontVariationSettings: "'FILL' 1" }}>
                 play_arrow
               </span>
            </button>
-           <h2 className="text-2xl font-bold text-white">Tracks</h2>
+           <AnimatedTitle align="left" accent="from-primary to-purple-400" className="mb-0 text-2xl">
+             Tracks
+           </AnimatedTitle>
         </div>
         
         {tracks.length === 0 ? (

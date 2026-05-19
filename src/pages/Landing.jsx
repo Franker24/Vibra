@@ -1,3 +1,5 @@
+import AnimatedTitle from '../components/ui/AnimatedTitle';
+
 export default function Landing() {
   return (
     <div className="flex flex-col items-center justify-center min-h-screen pb-xl">
@@ -5,9 +7,14 @@ export default function Landing() {
       <div className="absolute bottom-[10%] right-[20%] w-[50%] h-[50%] bg-secondary-fixed-dim/10 blur-[150px] rounded-full"></div>
       
       <div className="relative z-10 text-center px-margin-mobile mt-32 mb-xl">
-        <h1 className="font-display-lg text-[64px] md:text-[96px] tracking-tighter mb-md text-transparent bg-clip-text bg-gradient-to-r from-white via-primary to-secondary-fixed-dim">
+        <AnimatedTitle 
+          align="center" 
+          eyebrow="Vibra Premium Sound" 
+          accent="from-white via-primary to-secondary-fixed-dim"
+          className="mb-md text-[64px] md:text-[96px]"
+        >
           Feel The Energy Of Sound
-        </h1>
+        </AnimatedTitle>
         <p className="font-body-lg text-outline max-w-2xl mx-auto mb-xl">
           Dive into a limitless sonic nexus. High-fidelity audio, immersive visualizers, and a curated universe of elite artists await.
         </p>
